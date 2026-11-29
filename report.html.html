@@ -1,0 +1,118 @@
+---
+layout: default
+title: MAE 598 | 3D Bicycle Frame Optimization Report
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAE 598 Project 4 | 3D Bicycle Frame PDE-Constrained Optimization</title>
+    <!-- Pre-configured link to your secondary stylesheet -->
+    <link rel="stylesheet" href="report-style.css">
+    
+    <!-- MathJax 3.2.2 Pinned for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+    <!-- Import Map for Pinned Three.js 0.160.0 -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <header class="hero">
+        <h1>Optimal Design of a 3D Bicycle Frame via PDE-Constrained Optimization</h1>
+        <p class="authors">Kouassi Ngoran Abel, Wei Lu, Romeo Anderson Konadu, Yen-Chun Pan, Aaldin Kesavan Helen</p>
+        <p class="affiliation">M.S. Mechanical Engineering &bull; Arizona State University (MAE 598) &bull; November 2026</p>
+    </header>
+
+    <nav class="sticky-nav">
+        <a href="index.html">&larr; Back to Home</a>
+        <a href="#sec-summary">1. Summary &amp; 3D Viewer</a>
+        <a href="#sec-formulation">2. Formulation</a>
+        <a href="#sec-analysis">3. Analysis Model</a>
+        <a href="#sec-results">4. Results Table</a>
+    </nav>
+
+    <main class="report-wrapper">
+        <section id="sec-summary" class="report-section">
+            <h2>1. Executive Summary &amp; Live 3D Initial-vs-Optimized Comparison</h2>
+            <p>
+                This study closes the structural design loop for a 3D diamond mountain-bicycle frame manufactured from 6061-T6 aluminum alloy 
+                (\( \rho = 2700\,\mathrm{kg/m}^3 \), \( E = 68.3\,\mathrm{GPa} \), \( S_y = 276\,\mathrm{MPa} \)). 
+                Using an in-house sparse 3D Euler-Bernoulli finite element solver coupled with discrete-adjoint sensitivities and Sequential Least Squares Programming (SLSQP), 
+                total frame mass is reduced by 44.68%—from 1.9156 kg to 1.0597 kg—across 46 outer iterations.
+            </p>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="label">Initial Baseline Mass</div>
+                    <div class="val">1.9156 kg</div>
+                    <div class="sub">Provisional 10-member 6061-T6 frame</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">Optimized Sizing Mass</div>
+                    <div class="val">1.0597 kg</div>
+                    <div class="sub">&minus;44.68% mass reduction (SLSQP, 46 iters)</div>
+                </div>
+            </div>
+
+            <div class="viewer-toolbar">
+                <label>
+                    Load Case:
+                    <select id="ctrl-loadcase">
+                        <option value="LC1">LC1: Seated Rider (2,206.6 N vertical)</option>
+                        <option value="LC2_POS" selected>LC2_POS: Standing Pedaling + BB Torsion</option>
+                    </select>
+                </label>
+                <button id="btn-reset-cam" type="button">Reset Linked Cameras</button>
+            </div>
+
+            <div class="viewer-split">
+                <div class="viewer-pane">
+                    <div class="pane-header">
+                        <span>Initial Baseline Design (\( d_0 \))</span>
+                        <span>1.916 kg</span>
+                    </div>
+                    <div class="canvas-box" id="canvas-initial">
+                        <div class="hover-tooltip" id="tip-initial">Hover or click any tube to inspect section &amp; stress</div>
+                    </div>
+                    <div class="metrics-panel" id="metrics-initial"></div>
+                </div>
+
+                <div class="viewer-pane">
+                    <div class="pane-header">
+                        <span>Optimized Design (Iter 45)</span>
+                        <span>1.060 kg</span>
+                    </div>
+                    <div class="canvas-box" id="canvas-optimized">
+                        <div class="hover-tooltip" id="tip-optimized">Hover or click any tube to inspect section &amp; stress</div>
+                    </div>
+                    <div class="metrics-panel" id="metrics-optimized"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        MAE 598: Design Optimization &bull; Arizona State University &bull; Team Bicycle Frame PDE-Constrained Optimization
+    </footer>
+
+    <!-- Pre-configured link to your secondary JavaScript file -->
+    <script type="module" src="report-app.js"></script>
+</body>
+</html>
